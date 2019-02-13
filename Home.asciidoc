@@ -1,0 +1,3 @@
+Welcome to the ct wiki!
+
+After opening project in IDE, you'll be able to configure execution flow. There are several parameters, providing flexible set up for fetch process, depending on your requirements. These params are listed in 'application.properites', located in resources folder.
