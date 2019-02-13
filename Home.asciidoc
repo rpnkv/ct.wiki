@@ -1,3 +1,7 @@
 Welcome to the ct wiki!
 
 After opening project in IDE, you'll be able to configure execution flow. There are several parameters, providing flexible set up for fetch process, depending on your requirements. These params are listed in 'application.properites', located in resources folder.
+
+Solution consists of 3 components - tasks rise, data fetch and persist. 
+Task rise, running separate thread, loads domain names from file provided, converts them to DomainFetchTaskAsync and submits to DomainFetchTaskExecutionQueue. Queue size defined by property queue.execution.length. Queue size is managed by semaphore. After async task is executed, it submits itself into DomainInfoPersistQueue and then relases itself from semaphore. It may cause minor queue overhead, as new thread may be started before current isn't finished. But for my PC, I've noticed only 5 tasks overhead for 8000 queue size.
+DomainPersist component, running separate thread, fetches persist tasks from persist queue, while RemainingTasksResolver, provided with an amount of currently persisted tasks responds to him, that there are more tasks pending.
